@@ -1,0 +1,12 @@
+{
+  "name":"scorecade-pictures",
+  "main":"worker.mjs",
+  "compatibility_date":"2026-10-01",
+  "workers_dev":true,
+  "preview_urls":false,
+  "services":[{"binding":"API","service":"scorecade-api"}],
+  "d1_databases":[{"binding":"DB","database_name":"scorecade","database_id":"ab8956c1-c291-42f4-b445-66be66ddc448"}],
+  "durable_objects":{"bindings":[{"name":"POOL","class_name":"PicturePool"}]},
+  "migrations":[{"tag":"v1","new_sqlite_classes":["PicturePool"]}],
+  "ratelimits":[{"name":"UPLOADS","namespace_id":"73492","simple":{"limit":6,"period":60}}]
+}

@@ -66,7 +66,13 @@ interface ApiOptions {
 
 /** JSON/multipart fetch wrapper with bearer auth and friendly error messages. */
 export async function api<T>(path: string, opts: ApiOptions = {}): Promise<T> {
-  const base = apiBaseUrl();
+  const apiOrigin = apiBaseUrl();
+  // Only the production profile picture endpoint uses the dedicated Worker.
+  const base =
+    apiOrigin === "https://scorecade-api.danvox123hyu.workers.dev" &&
+    path.split("?")[0] === "/api/me/picture"
+      ? "https://scorecade-pictures.danvox123hyu.workers.dev"
+      : apiOrigin;
   // Незаполненный config.js на проде: без этой проверки запросы уходили бы
   // на сам GitHub Pages и молча падали в 404. Подсказываем, что настроить.
   if (base === "" && isApiUnconfigured()) {
