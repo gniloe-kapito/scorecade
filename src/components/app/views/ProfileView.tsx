@@ -1196,10 +1196,6 @@ function ProfileFriendsTab({
               попробовать самому.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded border border-border px-1.5 py-1 text-[9px] text-muted-foreground">
-            <span aria-hidden className="h-[5px] w-[5px] rounded-full bg-[var(--good)]" />
-            Личный круг
-          </span>
         </div>
         {loading ? (
           <ListSkeleton count={3} />
@@ -1257,9 +1253,6 @@ function ProfileFriendsTab({
       <section aria-label="Активность друзей" className="mt-8">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-base font-bold">Недавние события</h2>
-          <p className="text-xs text-muted-foreground">
-            новые оценки, отзывы и подборки друзей
-          </p>
         </div>
         <FriendsFeed />
       </section>
